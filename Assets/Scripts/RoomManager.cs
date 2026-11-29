@@ -23,7 +23,6 @@ public class RoomManager : MonoBehaviour
     private GameObject roomPrefab;
     
     // Events
-    public event Action onNewTurn; 
     // May also be Temporary although it's definetly right to be managed here.
     public event Action<string> onRoomLoad; // Passes the room type to subscribed functions
 
@@ -72,14 +71,6 @@ public class RoomManager : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// TEMPORARY FUNCTION
-    /// Invokes the onNewTurn event.
-    /// </summary>
-    public void TriggerNewTurn()
-    {
-        onNewTurn.Invoke();
-    }
 
     /// <summary>
     /// Calls all processes to load the next room.
