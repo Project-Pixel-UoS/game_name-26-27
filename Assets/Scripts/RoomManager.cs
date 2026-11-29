@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System;
 
 /// <summary>
 /// A singleton to control the state and loading of rooms
@@ -20,6 +21,11 @@ public class RoomManager : MonoBehaviour
     // Stores the scriptable object RoomData
     private RoomData roomData;
     private GameObject roomPrefab;
+    
+    // Events
+    public event Action onNewTurn; 
+    // May also be Temporary although it's definetly right to be managed here.
+    public event Action<string> onRoomLoad; // Passes the room type to subscribed functions
 
     /// <summary>
     /// setter function for the isCompleted variable.
@@ -64,6 +70,15 @@ public class RoomManager : MonoBehaviour
             instance = this;
             LoadNextRoom();
         }
+    }
+
+    /// <summary>
+    /// TEMPORARY FUNCTION
+    /// Invokes the onNewTurn event.
+    /// </summary>
+    public void TriggerNewTurn()
+    {
+        onNewTurn.Invoke();
     }
 
     /// <summary>
@@ -123,6 +138,7 @@ public class RoomManager : MonoBehaviour
     /// Loads the corresponding room object for the current roomCounter.
     /// Logs a Warning if the room is not found.
     /// Sets room = null if not found.
+    /// Invokes onRoomLoad event
     /// </summary>
     /// <returns>
     /// True if successful, False if not.
@@ -134,9 +150,10 @@ public class RoomManager : MonoBehaviour
         if (room == null)
         {
             Debug.LogWarning("No file found for room number " + roomCounter + ". Failed to load level.");
+            onRoomLoad.Invoke(null);
             return false;
         }
-
+        onRoomLoad.Invoke(room.getRoomType());
         roomData = room;
         return true;
     }
