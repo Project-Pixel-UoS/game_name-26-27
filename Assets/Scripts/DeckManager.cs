@@ -101,37 +101,6 @@ public class DeckManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Refills the draw pile from cards owned and shuffles
-    /// </summary>
-    /// <param name="roomType">The type of room loaded</param>
-    private void ResetDrawPile()
-    {
-        foreach (CardObject card in cardsOwned)
-        {
-            drawPile.Add(card.Clone());
-        }
-
-        Shuffle<CardObject>(drawPile);
-        // DebugList(cardsOwned);
-        // DebugList(drawPile);
-    }
-
-    /// <summary>
-    /// Deals out a HAND_SIZE amount of cards to the player's hand, reshuffles discard in if necessary
-    /// </summary>
-    /// <todo>
-    /// Add psuedo randomness once there is a better card type system.
-    /// </todo>
-    private void DealHand()
-    {
-        DrawCards(HAND_SIZE);
-
-        // In future this will not just call Draw Cards
-        // It will handle selecting a certain amount of each
-        // Type of card for psuedorandomness by making a temp hash map from draw pile
-    }
-
-    /// <summary>
     /// Empties the hand by discarding all cards left in it and clearing the UI
     /// </summary>
     public void DiscardHand()
@@ -183,6 +152,37 @@ public class DeckManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Refills the draw pile from cards owned and shuffles
+    /// </summary>
+    /// <param name="roomType">The type of room loaded</param>
+    private void ResetDrawPile()
+    {
+        foreach (CardObject card in cardsOwned)
+        {
+            drawPile.Add(card.Clone());
+        }
+
+        Shuffle<CardObject>(drawPile);
+        // DebugList(cardsOwned);
+        // DebugList(drawPile);
+    }
+
+    /// <summary>
+    /// Deals out a HAND_SIZE amount of cards to the player's hand, reshuffles discard in if necessary
+    /// </summary>
+    /// <todo>
+    /// Add psuedo randomness once there is a better card type system.
+    /// </todo>
+    private void DealHand()
+    {
+        DrawCards(HAND_SIZE);
+
+        // In future this will not just call Draw Cards
+        // It will handle selecting a certain amount of each
+        // Type of card for psuedorandomness by making a temp hash map from draw pile
+    }
+
     private void ReshuffleDiscardInToDraw()
     {
         Debug.Log("Shuffling in Discard");
@@ -209,7 +209,7 @@ public class DeckManager : MonoBehaviour
     /// </summary>
     /// <typeparam name="T">The type of the elements</typeparam>
     /// <param name="list">The list to be shuffled</param>
-    public void Shuffle<T>(List<T> list)
+    private void Shuffle<T>(List<T> list)
     {
         for (int i = list.Count - 1; i > 0; i--)
         {
@@ -249,7 +249,7 @@ public class DeckManager : MonoBehaviour
         string s = "";
         foreach (CardObject cardObj in list)
         {
-            s += (cardObj.data.cardName + " ");
+            s += (cardObj.data.cardName + ", ");
         }
 
         Debug.Log(s);
