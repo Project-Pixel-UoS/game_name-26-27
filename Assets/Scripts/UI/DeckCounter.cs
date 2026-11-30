@@ -3,6 +3,9 @@ using UnityEngine;
 /// <summary>
 /// Manages all the card counters
 /// </summary>
+/// <remarks>
+/// 
+/// </remarks>
 public class DeckCounter : MonoBehaviour
 {
     // References to all the counters for each list of cards
