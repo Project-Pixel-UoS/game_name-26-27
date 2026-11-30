@@ -16,11 +16,11 @@ public class DeckManager : MonoBehaviour
     // Used to assign owned card types and amounts in cardsOwned
     [SerializeField] private AmountOfType[] typeToPrefabMapping;
 
-    public List<GameObject> cardsOwned { get; private set; }
-    public List<GameObject> discardPile { get; private set; }
-    public List<GameObject> exhaustPile { get; private set; }
-    public List<GameObject> playerHand { get; private set; }
-    public List<GameObject> drawPile { get; private set; }
+    public List<GameObject> cardsOwned { get; private set; } = new List<GameObject>();
+    public List<GameObject> discardPile { get; private set; } = new List<GameObject>();
+    public List<GameObject> exhaustPile { get; private set; } = new List<GameObject>();
+    public List<GameObject> playerHand { get; private set; } = new List<GameObject>();
+    public List<GameObject> drawPile { get; private set; } = new List<GameObject>();
 
     public const int HAND_SIZE = 6;
 
@@ -77,7 +77,15 @@ public class DeckManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Empties the hand by discard all cards left in it and clearing the UI
+    /// Add a new card to the cards owned pile.
+    /// </summary>
+    public void AddOwned()
+    {
+
+    }
+
+    /// <summary>
+    /// Empties the hand by discarding all cards left in it and clearing the UI
     /// </summary>
     public void DiscardHand()
     {
