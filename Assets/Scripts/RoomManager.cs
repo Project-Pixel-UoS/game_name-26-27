@@ -22,9 +22,6 @@ public class RoomManager : MonoBehaviour
     private RoomData roomData;
     private GameObject roomPrefab;
     
-    // Events
-    // May also be Temporary although it's definetly right to be managed here.
-    public event Action<string> onRoomLoad; // Passes the room type to subscribed functions
 
     /// <summary>
     /// setter function for the isCompleted variable.
@@ -77,6 +74,8 @@ public class RoomManager : MonoBehaviour
     /// </summary>
     private void LoadNextRoom()
     {
+        DeckManager.instance.ResetDrawPile();
+
         if (!LoadScriptableRoomObject())
         {
             // Quit if no Room Data object
@@ -141,10 +140,8 @@ public class RoomManager : MonoBehaviour
         if (room == null)
         {
             Debug.LogWarning("No file found for room number " + roomCounter + ". Failed to load level.");
-            onRoomLoad.Invoke(null);
             return false;
         }
-        onRoomLoad.Invoke(room.getRoomType());
         roomData = room;
         return true;
     }
@@ -199,6 +196,7 @@ public class RoomManager : MonoBehaviour
         if (roomPrefab != null)
         {
             roomController.OnRoomCompleted -= SetComplete;
+            roomData = null;
             roomController = null;
             Destroy(roomPrefab);
         }
