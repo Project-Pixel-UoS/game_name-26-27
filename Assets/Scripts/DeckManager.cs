@@ -23,7 +23,7 @@ public class DeckManager : MonoBehaviour
 
     public List<CardObject> discardPile { get; private set; } = new List<CardObject>();
     public List<CardObject> exhaustPile { get; private set; } = new List<CardObject>();
-    public List<CardObject> playerHand { get; private set; } = new List<CardObject>();
+    public List<PlayerHandCardView> playerHand { get; private set; } = new List<PlayerHandCardView>();
     public List<CardObject> drawPile { get; private set; } = new List<CardObject>();
 
     public const int HAND_SIZE = 6;
@@ -59,7 +59,7 @@ public class DeckManager : MonoBehaviour
     /// Discards the supplied card by removing it from UI and player's hand
     /// </summary>
     /// <param name="card">The card to be discarded</param>
-    public void Discard(CardObject card)
+    public void Discard(PlayerHandCardView card)
     {
 
     }
@@ -68,7 +68,7 @@ public class DeckManager : MonoBehaviour
     /// Exhausts this card by removing it from UI and player's hand
     /// </summary>
     /// <param name="card">The card to be exhausted</param>
-    public void Exhaust(CardObject card)
+    public void Exhaust(PlayerHandCardView card)
     {
 
     }
@@ -76,9 +76,9 @@ public class DeckManager : MonoBehaviour
     /// <summary>
     /// Add a new card to the cards owned pile. For lab rooms
     /// </summary>
-    public void AddOwned()
+    public void AddOwned(CardObject card)
     {
-
+        cardsOwned.Add(card);
     }
 
     /// <summary>
@@ -93,7 +93,7 @@ public class DeckManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Deals out a HAND_SIZE amount of cards to the player's hand
+    /// Deals out a HAND_SIZE amount of cards to the player's hand, reshuffles discard in if necessary
     /// </summary>
     /// <todo>
     /// Add psuedo randomness once there is a better card type system.
@@ -119,15 +119,18 @@ public class DeckManager : MonoBehaviour
     /// Draws the next card and adds it to the player hand and UI hand.
     /// </summary>
     public void DrawCard()
-    {
+    {  
+
         // First 'pop' card from deck
         int last = drawPile.Count - 1;
+
+        if (last < 0) { return; }
+
         CardObject card = drawPile[last];
         drawPile.RemoveAt(last);
 
-        playerHand.Add(card);
-        handUI.AddCard(card);
-
+        PlayerHandCardView UICard =  handUI.AddCard(card);
+        playerHand.Add(UICard);
     }
 
     public void Shuffle<T>(List<T> list)
