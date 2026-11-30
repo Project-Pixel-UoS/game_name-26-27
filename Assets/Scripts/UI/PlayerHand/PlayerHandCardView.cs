@@ -16,8 +16,8 @@ public class PlayerHandCardView : MonoBehaviour
 
     // EDIT: added this attribute to be able to remove specific cards
     // from the player hand deck from within PlayerHandView class
-    public CardObject card { get; private set; }
-    public void setCard(CardObject _card) { this.card = card; }
+    public CardObject cardObj { get; private set; }
+    public void setCard(CardObject _card) { this.cardObj = _card; }
 
     public event Action<PlayerHandCardView> Clicked;
     public event Action<PlayerHandCardView> Destroyed;

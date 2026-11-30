@@ -3753,10 +3753,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 82e532702cb8c3d45abe1112536f0b68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeckManager
+  handUI: {fileID: 896699436}
   typeToPrefabMapping:
-  - Prefab: {fileID: 3655631171106493248, guid: 6b287df09f52ae440897a13be33f67ab, type: 3}
-    count: 4
-  - Prefab: {fileID: 3655631171106493248, guid: 2c5f94c929ae6e84295cd42911932266, type: 3}
+  - data: {fileID: 11400000, guid: 254ba169bc77a2b20b6ca4080e88e0ef, type: 2}
+    count: 12
+  - data: {fileID: 11400000, guid: 68321468f761b0841bcb012168f3df60, type: 2}
     count: 4
 --- !u!4 &884850300
 Transform:

@@ -74,7 +74,7 @@ public class RoomManager : MonoBehaviour
     /// </summary>
     private void LoadNextRoom()
     {
-        DeckManager.instance.ResetDrawPile();
+        DeckManager.instance.ResetDecks();
 
         if (!LoadScriptableRoomObject())
         {
