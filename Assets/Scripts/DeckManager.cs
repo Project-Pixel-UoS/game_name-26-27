@@ -19,12 +19,12 @@ public class DeckManager : MonoBehaviour
     [SerializeField] private AmountOfType[] typeToPrefabMapping;
 
     // Data structure will probably be changed when pseudorandomness is added
-    public List<GameObject> cardsOwned { get; private set; } = new List<GameObject>(); 
+    public List<CardObject> cardsOwned { get; private set; } = new List<CardObject>(); 
 
-    public List<GameObject> discardPile { get; private set; } = new List<GameObject>();
-    public List<GameObject> exhaustPile { get; private set; } = new List<GameObject>();
-    public List<GameObject> playerHand { get; private set; } = new List<GameObject>();
-    public List<GameObject> drawPile { get; private set; } = new List<GameObject>();
+    public List<CardObject> discardPile { get; private set; } = new List<CardObject>();
+    public List<CardObject> exhaustPile { get; private set; } = new List<CardObject>();
+    public List<CardObject> playerHand { get; private set; } = new List<CardObject>();
+    public List<CardObject> drawPile { get; private set; } = new List<CardObject>();
 
     public const int HAND_SIZE = 6;
 
@@ -43,7 +43,8 @@ public class DeckManager : MonoBehaviour
         {
             for (int i = 0; i < mapping.count; i++)
             {
-                cardsOwned.Add(mapping.Prefab);
+                CardObject obj = new CardObject(mapping.data);
+                cardsOwned.Add(obj);
             }
         }
     }
@@ -58,7 +59,7 @@ public class DeckManager : MonoBehaviour
     /// Discards the supplied card by removing it from UI and player's hand
     /// </summary>
     /// <param name="card">The card to be discarded</param>
-    public void Discard(GameObject card)
+    public void Discard(CardObject card)
     {
 
     }
@@ -67,7 +68,7 @@ public class DeckManager : MonoBehaviour
     /// Exhausts this card by removing it from UI and player's hand
     /// </summary>
     /// <param name="card">The card to be exhausted</param>
-    public void Exhaust(GameObject card)
+    public void Exhaust(CardObject card)
     {
 
     }
@@ -88,7 +89,7 @@ public class DeckManager : MonoBehaviour
     {
         drawPile.AddRange(cardsOwned);
 
-        Shuffle<GameObject>(drawPile);
+        Shuffle<CardObject>(drawPile);
     }
 
     /// <summary>
@@ -121,7 +122,7 @@ public class DeckManager : MonoBehaviour
     {
         // First 'pop' card from deck
         int last = drawPile.Count - 1;
-        var card = drawPile[last];
+        CardObject card = drawPile[last];
         drawPile.RemoveAt(last);
 
         playerHand.Add(card);
@@ -159,6 +160,19 @@ public class DeckManager : MonoBehaviour
 [System.Serializable]
 public struct AmountOfType
 {
-    public GameObject Prefab;
+    public CardData data;
     public int count;
+}
+
+/// <summary>
+/// Allows unique identification of elements within deck arrays
+/// </summary>
+public class CardObject
+{
+    public CardData data { get; private set; }
+
+    public CardObject(CardData data)
+    {
+        this.data = data;
+    }
 }
