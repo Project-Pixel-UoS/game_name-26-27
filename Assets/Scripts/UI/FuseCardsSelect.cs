@@ -61,6 +61,22 @@ public class FuseCardsSelect : MonoBehaviour
     /// <param name="slottedCard">The card to move back to the hand.</param>
     private void MoveCardBackToHand(GameObject slottedCard)
     {
+
+        if (slottedCard.transform.parent == GameObject.Find("BattleCardSlot").transform || slottedCard.transform.parent == GameObject.Find("SpiritCardSlot").transform)
+        {
+            if (GameObject.Find("ResultCardSlot").transform.childCount > 1)
+            {
+                Destroy(GameObject.Find("ResultCardSlot").transform.GetChild(1).gameObject); // Remove the fused card if it exists
+            }
+        } else if (slottedCard.transform.parent == GameObject.Find("ResultCardSlot").transform)
+        {
+            if (GameObject.Find("BattleCardSlot").transform.childCount > 1 && GameObject.Find("SpiritCardSlot").transform.childCount > 1)
+            {
+                Destroy(GameObject.Find("BattleCardSlot").transform.GetChild(1).gameObject); // Remove the battle card if it exists
+                Destroy(GameObject.Find("SpiritCardSlot").transform.GetChild(1).gameObject); // Remove the spirit card if it exists
+            }
+        }
+
         slottedCard.transform.SetParent(hand.transform);
 
         RectTransform cardRectTransform = slottedCard.GetComponent<RectTransform>();
