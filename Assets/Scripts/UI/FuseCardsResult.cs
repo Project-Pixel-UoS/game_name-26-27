@@ -14,6 +14,9 @@ public class FuseCardsResult : MonoBehaviour
     [SerializeField] private Transform resultCardSlot;
     [SerializeField] private GameObject fusedCardPrefab;
 
+    /// <summary>
+    /// Checks if the input card slots and calls the function to fuse the cards.
+    /// </summary>
     public void CheckFusion()
     {
         // Check if both input card slots are filled
@@ -27,6 +30,11 @@ public class FuseCardsResult : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Fuses two cards by creating a new CardData with combined properties and calls the function to display it in the result slot.
+    /// </summary>
+    /// <param name="card1">The first card to fuse</param>
+    /// <param name="card2">The second card to fuse</param>
     private void FuseCards(CardData card1, CardData card2)
     {
         // Placeholder fusion logic: create a new card with power increased by the power of the spirit card
@@ -41,6 +49,10 @@ public class FuseCardsResult : MonoBehaviour
         DisplayFusedCard(fusedCard);
     }
 
+    /// <summary>
+    /// Creates the fused card GameObject and sets its data, adds necessary components, and assigns references to the FuseCardsSelect script.
+    /// </summary>
+    /// <param name="fusedCard">The fused card data to display</param>
     private void DisplayFusedCard(CardData fusedCard)
     {
         // Create a new card GameObject and set its data

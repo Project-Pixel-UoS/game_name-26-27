@@ -8,6 +8,7 @@ using UnityEngine.UI;
 /// </summary>
 /// <remarks>
 /// Maintained by: Alvin Michael Bijo
+/// Extended by: Logan Lambert
 /// </remarks>
 public class HUDScript : MonoBehaviour
 {
@@ -86,7 +87,7 @@ public class HUDScript : MonoBehaviour
         }
 
         if (GameObject.Find("ResultCardSlot").transform.childCount > 1)
-            Destroy(GameObject.Find("ResultCardSlot").transform.GetChild(1).gameObject);
+            Destroy(GameObject.Find("ResultCardSlot").transform.GetChild(1).gameObject); // Destroy the result card if it exists and is not taken.
 
         fuseMenu.SetActive(false);
     }
