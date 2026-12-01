@@ -85,6 +85,9 @@ public class HUDScript : MonoBehaviour
             }
         }
 
+        if (GameObject.Find("ResultCardSlot").transform.childCount > 1)
+            Destroy(GameObject.Find("ResultCardSlot").transform.GetChild(1).gameObject);
+
         fuseMenu.SetActive(false);
     }
 }
