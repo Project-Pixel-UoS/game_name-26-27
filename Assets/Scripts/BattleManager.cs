@@ -17,23 +17,59 @@ public class BattleManager : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
-    private bool isBattleActive = false;
+    private bool isBattleActive = true;
     private bool canPlayerAct = false;
     private int currentTurnNumber = 0;
+    private bool isProcessingActions = false;
 
     /// <summary>
     /// This is the queue of BattleActions that will be executed in order.
     /// </summary>
     private List<BaseBattleAction> actionQueue = new List<BaseBattleAction>();
-    void Start()
+    public static BattleManager Instance { get; private set; }
+
+    void Awake()
     {
-        
+        // Ensure that there is only one instance of the BattleManager in the scene.
+        if (Instance != null && Instance != this)
+        {
+            Destroy(this.gameObject);
+            return;
+        }
+        Instance = this;
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        //Only perform battle actions if the battle is active, and if there are actions in the queue to perform.
+        if (isBattleActive && !isProcessingActions && actionQueue.Count > 0)
+        {
+            StartCoroutine(ExecuteNextAction());
+        }
+    }
+
+    /// <summary>
+    /// This method will be called to add a BattleAction to the list of actions that will be executed in order.
+    /// </summary>
+    /// <param name="action">The BattleAction to add.</param>
+    public void AddBattleAction(BaseBattleAction action)
+    {
+        actionQueue.Add(action);
+    }
+
+    private IEnumerator ExecuteNextAction()
+    {
+        isProcessingActions = true;
+
+        BaseBattleAction action = actionQueue[0];
+        actionQueue.RemoveAt(0);
+
+        yield return new WaitForSeconds(action.actionDelay);
+
+        yield return StartCoroutine(action.Execute());        
+
+        isProcessingActions = false;
     }
 
     /// <summary>
@@ -50,6 +86,7 @@ public class BattleManager : MonoBehaviour
     {
         isBattleActive = false;
         currentTurnNumber = 0;
+        actionQueue.Clear();
         Debug.Log("Battle Manager says that a Battle Ended");
     }
 }

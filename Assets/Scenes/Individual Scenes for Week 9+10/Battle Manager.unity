@@ -6236,6 +6236,7 @@ GameObject:
   - component: {fileID: 1855410073}
   - component: {fileID: 1855410072}
   - component: {fileID: 1855410071}
+  - component: {fileID: 1855410074}
   m_Layer: 5
   m_Name: Add Battle Actions
   m_TagString: Untagged
@@ -6306,7 +6307,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1855410072}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1855410074}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: 
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1855410072
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6345,6 +6358,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1855410069}
   m_CullTransparentMesh: 1
+--- !u!114 &1855410074
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1855410069}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed60d2a7f2a86ee4b994514b1436b067, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1 &1868136194
 GameObject:
   m_ObjectHideFlags: 0
