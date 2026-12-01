@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 /// <summary>
 /// This is the script that will be used to manage the battle system. 
@@ -14,6 +15,15 @@ using UnityEngine;
 public class BattleManager : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+    private bool isBattleActive = false;
+    private bool canPlayerAct = false;
+    private int currentTurnNumber = 0;
+
+    /// <summary>
+    /// This is the queue of BattleActions that will be executed in order.
+    /// </summary>
+    private List<BaseBattleAction> actionQueue = new List<BaseBattleAction>();
     void Start()
     {
         
@@ -23,5 +33,22 @@ public class BattleManager : MonoBehaviour
     void Update()
     {
         
+    }
+
+    /// <summary>
+    /// This method will be called to start the battle. 
+    /// </summary>
+    public void StartBattle()
+    {
+        Debug.Log("Battle Manager says that a Battle Started");
+        isBattleActive = true;
+        currentTurnNumber = 1;
+    }
+
+    public void EndBattle()
+    {
+        isBattleActive = false;
+        currentTurnNumber = 0;
+        Debug.Log("Battle Manager says that a Battle Ended");
     }
 }
