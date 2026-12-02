@@ -43,9 +43,7 @@ public class SettingsScriptTest : MonoBehaviour
     /// <param name="volume">The volume set by user</param>
     public void SetMasterSlider(float volume)
     {
-        PlayerPrefs.SetFloat("MasterVolume", volume);
-        PlayerPrefs.Save();
-        AudioListener.volume = volume;
+        AudioManager.instance.SetMasterVolume(volume);
     }
 
     /// <summary>
@@ -54,10 +52,7 @@ public class SettingsScriptTest : MonoBehaviour
     /// <param name="volume">The volume set by user</param>
     public void SetSFXSlider(float volume)
     {
-        PlayerPrefs.SetFloat("SFXVolume", volume);
-        PlayerPrefs.Save();
-        // TODO: Connect SFX 
-        AudioListener.volume = volume;
+        AudioManager.instance.SetSFXVolume(volume);
     }
 
     /// <summary>
@@ -66,10 +61,7 @@ public class SettingsScriptTest : MonoBehaviour
     /// <param name="volume"></param>
     public void SetMusicSlider(float volume)
     {
-        PlayerPrefs.SetFloat("MusicVolume", volume);
-        PlayerPrefs.Save();
-        // TODO: Connect Music
-        AudioListener.volume = volume;
+        AudioManager.instance.SetMusicVolume(volume);
     }
 
     /// <summary>
@@ -88,6 +80,11 @@ public class SettingsScriptTest : MonoBehaviour
 
     public void TestMusic()
     {
-        AudioManager.instance.PlayMusic(musicTest, 1f, false, 1.2f);
+        AudioManager.instance.PlayMusic(musicTest, 1f, false, UnityEngine.Random.Range(1f,1.3f));
+    }
+
+    public void StopMusic()
+    {
+        AudioManager.instance.StopMusic();
     }
 }

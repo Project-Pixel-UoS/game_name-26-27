@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Audio;
 
 /// <summary> 
 /// Manages audio 
@@ -10,6 +11,8 @@ using UnityEngine;
 public class AudioManager : MonoBehaviour 
 {
     public static AudioManager instance;
+
+    [SerializeField] private AudioMixer audioMixer;
     [SerializeField] private AudioSource sfxObject;
     [SerializeField] private AudioSource musicSource;
 
@@ -95,11 +98,20 @@ public class AudioManager : MonoBehaviour
         }
     }
 
+
+
+
+
+    public void SetMasterVolume(float volume)
+    {
+        audioMixer.SetFloat("MasterVolume", volume);
+    }
+    public void SetSFXVolume(float volume)
+    {
+        audioMixer.SetFloat("SFXVolume", volume);
+    }
     public void SetMusicVolume(float volume)
     {
-        if (musicSource != null)
-        {
-            musicSource.volume = Mathf.Clamp01(volume);
-        }
+        audioMixer.SetFloat("MusicVolume", volume);
     }
 }
