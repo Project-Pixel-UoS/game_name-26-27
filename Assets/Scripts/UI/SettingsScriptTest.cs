@@ -25,10 +25,10 @@ public class SettingsScriptTest : MonoBehaviour
     void Start()
     {
         // Set the volumes according to Player Prefs on start
-        masterSlider.value = PlayerPrefs.GetFloat("MasterVolume", 0.5f);
-        sFXSlider.value = PlayerPrefs.GetFloat("SFXVolume", 0.5f);
-        musicSlider.value = PlayerPrefs.GetFloat("MusicVolume", 0.5f);
-        // AudioManager.instance.PlaySFXClip(buttonSound, transform, 1f);
+        masterSlider.value = 0.8f;
+        sFXSlider.value = 0.8f;
+        musicSlider.value = 0.8f;
+
     }
 
     // Update is called once per frame

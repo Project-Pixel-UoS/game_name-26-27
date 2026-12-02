@@ -99,19 +99,28 @@ public class AudioManager : MonoBehaviour
     }
 
 
+    public static float LinearToDecibels(float linear, float minDb = -80f)
+    {
+        if (linear <= 0.0001f)
+            return minDb;
 
+        return Mathf.Clamp(Mathf.Log10(linear) * 20f, minDb, 0f);
+    }
 
 
     public void SetMasterVolume(float volume)
     {
-        audioMixer.SetFloat("MasterVolume", volume);
+        //audioMixer.SetFloat("MasterVolume", volume);
+        audioMixer.SetFloat("MasterVolume", LinearToDecibels(volume));
     }
     public void SetSFXVolume(float volume)
     {
-        audioMixer.SetFloat("SFXVolume", volume);
+        //audioMixer.SetFloat("SFXVolume", volume);
+        audioMixer.SetFloat("SFXVolume", LinearToDecibels(volume));
     }
     public void SetMusicVolume(float volume)
     {
-        audioMixer.SetFloat("MusicVolume", volume);
+        //audioMixer.SetFloat("MusicVolume", volume);
+        audioMixer.SetFloat("MusicVolume", LinearToDecibels(volume));
     }
 }
