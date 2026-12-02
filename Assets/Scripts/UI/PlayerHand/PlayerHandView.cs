@@ -7,6 +7,7 @@ using UnityEngine.UI;
 /// </summary>
 /// <remarks>
 /// Maintained by: Miguel Jesus
+/// Edited by: Bailey Stewart
 /// </remarks>
 public class PlayerHandView : MonoBehaviour
 {
@@ -43,7 +44,7 @@ public class PlayerHandView : MonoBehaviour
     /// <todo>
     /// Instantiate the card prefab based on the given card data.
     /// </todo>
-    public PlayerHandCardView AddCard(CardData cardData)
+    public PlayerHandCardView AddCard(CardObject cardObject) // EDIT: Changed parameter type to allow cardObject to be passed in.
     {
         if (content == null || cardPrefab == null)
         {
@@ -52,6 +53,7 @@ public class PlayerHandView : MonoBehaviour
         }
 
         PlayerHandCardView card = Instantiate(cardPrefab, content, false);
+        card.setCard(cardObject);
         Register(card);
         return card;
     }
