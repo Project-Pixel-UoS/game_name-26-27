@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.UI;
@@ -16,6 +17,9 @@ public class SettingsScriptTest : MonoBehaviour
     public Slider masterSlider;
 
     [SerializeField] private GameObject previousPanel;
+    [SerializeField] private AudioClip buttonSound;
+    [SerializeField] private AudioClip[] buttonSounds;
+    [SerializeField] private AudioClip musicTest;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -24,6 +28,7 @@ public class SettingsScriptTest : MonoBehaviour
         masterSlider.value = PlayerPrefs.GetFloat("MasterVolume", 0.5f);
         sFXSlider.value = PlayerPrefs.GetFloat("SFXVolume", 0.5f);
         musicSlider.value = PlayerPrefs.GetFloat("MusicVolume", 0.5f);
+        // AudioManager.instance.PlaySFXClip(buttonSound, transform, 1f);
     }
 
     // Update is called once per frame
@@ -76,4 +81,13 @@ public class SettingsScriptTest : MonoBehaviour
         previousPanel.SetActive(true);
     }
 
+    public void TestSFX()
+    {
+        AudioManager.instance.PlayRandomSFXClip(buttonSounds, transform, 1f, true);
+    }
+
+    public void TestMusic()
+    {
+        AudioManager.instance.PlayMusic(musicTest);
+    }
 }

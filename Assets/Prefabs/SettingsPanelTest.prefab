@@ -246,9 +246,9 @@ RectTransform:
   - {fileID: 8784312538172049396}
   m_Father: {fileID: 8581705839941610487}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 83, y: -218}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: 214, y: 153}
   m_SizeDelta: {x: 276.8163, y: 75}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3162694023332733763
@@ -332,7 +332,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 4510378678950947147}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 3297150132147836825}
+        m_TargetAssemblyTypeName: SettingsScriptTest, Assembly-CSharp
+        m_MethodName: TestSFX
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1900605196915227977
 GameObject:
   m_ObjectHideFlags: 0
@@ -581,9 +593,9 @@ RectTransform:
   - {fileID: 5744425489920191444}
   m_Father: {fileID: 8581705839941610487}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -228, y: -218}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: -221.63, y: 153}
   m_SizeDelta: {x: 276.8163, y: 75}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7447499650864824959
@@ -667,7 +679,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 3852865515067051814}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 3297150132147836825}
+        m_TargetAssemblyTypeName: SettingsScriptTest, Assembly-CSharp
+        m_MethodName: TestMusic
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &2919829060133565379
 GameObject:
   m_ObjectHideFlags: 0
@@ -1329,8 +1353,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: SettingsScript, Assembly-CSharp
+      - m_Target: {fileID: 3297150132147836825}
+        m_TargetAssemblyTypeName: SettingsScriptTest, Assembly-CSharp
         m_MethodName: CloseSettings
         m_Mode: 1
         m_Arguments:
@@ -2254,6 +2278,16 @@ MonoBehaviour:
   sFXSlider: {fileID: 9067441213793579939}
   masterSlider: {fileID: 3326736122684525462}
   previousPanel: {fileID: 0}
+  buttonSound: {fileID: 8300000, guid: f40021a0b0178ec41b46780475d09d8a, type: 3}
+  buttonSounds:
+  - {fileID: 8300000, guid: f40021a0b0178ec41b46780475d09d8a, type: 3}
+  - {fileID: 8300000, guid: cb544bc41bf80324298cc0957587da2b, type: 3}
+  - {fileID: 8300000, guid: 7ed8e17e5970edf45af38ce463e3651a, type: 3}
+  - {fileID: 8300000, guid: 51cfa1c07a0497d4c8cb4c300953f73a, type: 3}
+  - {fileID: 8300000, guid: 6ff7e26aaca8a7142b6e25d1fd440bac, type: 3}
+  - {fileID: 8300000, guid: 77e3f177c83cd4245b117edbe7585502, type: 3}
+  - {fileID: 8300000, guid: 8ff8452379bd46b419f0e80ecf6998e3, type: 3}
+  musicTest: {fileID: 8300000, guid: 5818b86c943a8f84bb06a83a24e5cc23, type: 3}
 --- !u!1 &8634823499124529306
 GameObject:
   m_ObjectHideFlags: 0

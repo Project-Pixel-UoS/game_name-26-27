@@ -11,6 +11,7 @@ public class AudioManager : MonoBehaviour
 {
     public static AudioManager instance;
     [SerializeField] private AudioSource sfxObject;
+    [SerializeField] private AudioSource musicSource;
 
     private void Awake()
     {
@@ -22,6 +23,12 @@ public class AudioManager : MonoBehaviour
 
         instance = this;
         DontDestroyOnLoad(this.gameObject);
+
+        if (musicSource != null)
+        {
+            musicSource.loop = true;
+            musicSource.playOnAwake = false;
+        }
     }
 
     /// <summary> 
@@ -56,5 +63,38 @@ public class AudioManager : MonoBehaviour
     {
         int rand = Random.Range(0, audioClips.Length);
         PlaySFXClip(audioClips[rand], spawnTransform, volume, isPersistent, pitch, pitchVariance);
+    }
+
+    /// <summary>
+    /// plays a looping music clip
+    /// if same clip already playing, will not restart, unless restartIfSame is true
+    /// </summary>
+    public void PlayMusic(AudioClip musicClip, float volume = 1f, bool restartIfSame = false)
+    {
+        if (!restartIfSame && musicSource.clip == musicClip && musicSource.isPlaying)
+        {
+            musicSource.volume = volume;
+            return;
+        }
+
+        musicSource.clip = musicClip;
+        musicSource.volume = volume;
+        musicSource.Play();
+    }
+
+    public void StopMusic()
+    {
+        if (musicSource != null)
+        {
+            musicSource.Stop();
+        }
+    }
+
+    public void SetMusicVolume(float volume)
+    {
+        if (musicSource != null)
+        {
+            musicSource.volume = Mathf.Clamp01(volume);
+        }
     }
 }
