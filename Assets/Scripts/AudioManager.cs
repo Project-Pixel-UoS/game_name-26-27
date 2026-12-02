@@ -69,16 +69,21 @@ public class AudioManager : MonoBehaviour
     /// plays a looping music clip
     /// if same clip already playing, will not restart, unless restartIfSame is true
     /// </summary>
-    public void PlayMusic(AudioClip musicClip, float volume = 1f, bool restartIfSame = false)
+    public void PlayMusic(AudioClip musicClip, float volume = 1f, bool restartIfSame = false, float speed = 1f)
     {
+        float finalSpeed = Mathf.Max(0.01f, speed);
+
         if (!restartIfSame && musicSource.clip == musicClip && musicSource.isPlaying)
         {
             musicSource.volume = volume;
+            musicSource.pitch = finalSpeed;
             return;
         }
 
+
         musicSource.clip = musicClip;
         musicSource.volume = volume;
+        musicSource.pitch = finalSpeed;
         musicSource.Play();
     }
 

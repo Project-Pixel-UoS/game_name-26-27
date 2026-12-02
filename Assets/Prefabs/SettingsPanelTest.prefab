@@ -2287,7 +2287,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 6ff7e26aaca8a7142b6e25d1fd440bac, type: 3}
   - {fileID: 8300000, guid: 77e3f177c83cd4245b117edbe7585502, type: 3}
   - {fileID: 8300000, guid: 8ff8452379bd46b419f0e80ecf6998e3, type: 3}
-  musicTest: {fileID: 8300000, guid: 5818b86c943a8f84bb06a83a24e5cc23, type: 3}
+  musicTest: {fileID: 8300000, guid: 7074592e55e0cbb40b606f8ff99b7352, type: 3}
 --- !u!1 &8634823499124529306
 GameObject:
   m_ObjectHideFlags: 0

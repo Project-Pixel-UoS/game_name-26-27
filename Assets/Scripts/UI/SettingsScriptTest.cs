@@ -88,6 +88,6 @@ public class SettingsScriptTest : MonoBehaviour
 
     public void TestMusic()
     {
-        AudioManager.instance.PlayMusic(musicTest);
+        AudioManager.instance.PlayMusic(musicTest, 1f, false, 1.2f);
     }
 }
