@@ -4237,7 +4237,7 @@ GameObject:
   - component: {fileID: 1499656933}
   - component: {fileID: 1499656932}
   m_Layer: 5
-  m_Name: Canvas
+  m_Name: Canvas - Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4475,18 +4475,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1059678232}
     m_Modifications:
-    - target: {fileID: 3980725094376410716, guid: 9eb2f84734bf8dc4eb73836b7d62bcab, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0.000030517578
-      objectReference: {fileID: 0}
-    - target: {fileID: 4173094429423275721, guid: 9eb2f84734bf8dc4eb73836b7d62bcab, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4173094429423275721, guid: 9eb2f84734bf8dc4eb73836b7d62bcab, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 3360237224260476348, guid: fbda7226f74acdc43857c6698c484418, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -4586,6 +4574,18 @@ PrefabInstance:
     - target: {fileID: 8296917616863081398, guid: fbda7226f74acdc43857c6698c484418, type: 3}
       propertyPath: m_Name
       value: Healthbar
+      objectReference: {fileID: 0}
+    - target: {fileID: 3980725094376410716, guid: 9eb2f84734bf8dc4eb73836b7d62bcab, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0.000030517578
+      objectReference: {fileID: 0}
+    - target: {fileID: 4173094429423275721, guid: 9eb2f84734bf8dc4eb73836b7d62bcab, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4173094429423275721, guid: 9eb2f84734bf8dc4eb73836b7d62bcab, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5909,6 +5909,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   pausemenu: {fileID: 2126172520}
   healthBar: {fileID: 0}
+  fuseMenu: {fileID: 0}
 --- !u!1 &1847029779
 GameObject:
   m_ObjectHideFlags: 0
