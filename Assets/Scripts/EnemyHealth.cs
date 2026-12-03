@@ -17,9 +17,10 @@ public class EnemyHealth : MonoBehaviour
     [SerializeField, Min(0f)] private float actionDelay = 1f;
     [SerializeField] private TMP_Text statsText;
 
-    public float maxHealth = 50;
-    public float currentHealth;
+    private float maxHealth = 50;
+    private float currentHealth;
     public DamageNumberScript numberScript;
+    public ChangeHealthbar healthbarScript;
     private int defence;
     private bool isDead;
 
@@ -43,6 +44,7 @@ public class EnemyHealth : MonoBehaviour
     /// <summary>
     /// This coroutine applies damage to an enemy by first applying damage to defence.
     /// Remaining damage is then dealt directly to the enemy's health.
+    /// Damage dealt is sent to the healthbar to update it.
     /// If the enemy's health is below 0, the enemy is dead, so its game object is deleted.
     /// </summary>
     private IEnumerator TakeDamageRoutine(int amount)
@@ -52,6 +54,7 @@ public class EnemyHealth : MonoBehaviour
         int absorbed = Mathf.Min(defence, amount);
         defence -= absorbed;
         currentHealth -= amount - absorbed;
+        healthbarScript.takeDamage(amount - absorbed);
         UpdateDisplay();
         numberScript.displayText(amount - absorbed);
         if (currentHealth<=0)
@@ -71,6 +74,7 @@ public class EnemyHealth : MonoBehaviour
     /// <summary>
     /// This coroutine adds the specified health to the current health of the enemy.
     /// If that exceeds the enemy's original max health, the current health is set to that max health amount.
+    /// The amount healed overall is sent to the healthbar script to update the healthbar.
     /// </summary>
     private IEnumerator HealRoutine(int amount)
     {
@@ -79,12 +83,15 @@ public class EnemyHealth : MonoBehaviour
 
         if (currentHealth+amount>=maxHealth)
         {
-            currentHealth=maxHealth;
+            healthbarScript.healDamage(maxHealth - currentHealth);
+            currentHealth =maxHealth;
         }
         else
         {
             currentHealth += amount;
+            healthbarScript.healDamage(amount);
         }
+        
         UpdateDisplay();
     }
 
