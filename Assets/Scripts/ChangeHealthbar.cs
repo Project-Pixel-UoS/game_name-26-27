@@ -11,13 +11,13 @@ public class ChangeHealthbar : MonoBehaviour
     public float maxHealth;
     public float currentHealth;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    // Sets the HP to full at the start
     void Start()
     {
         currentHealth = maxHealth;
     }
 
-    // Update is called once per frame
+    // Update is called once per frame, updates the healthbar on the display
     void Update()
     {
         healthText.text = currentHealth + " / " + maxHealth;
