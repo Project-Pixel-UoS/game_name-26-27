@@ -160,7 +160,6 @@ public class RoomManager : MonoBehaviour
 
                 LoadBackground();
 
-
                 return true;
             }
         }

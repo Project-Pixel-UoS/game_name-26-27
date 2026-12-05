@@ -234,7 +234,6 @@ GameObject:
   m_Component:
   - component: {fileID: 3098022753122508368}
   - component: {fileID: 6644235343541484775}
-  - component: {fileID: -2744089423549742462}
   m_Layer: 0
   m_Name: HealthRoom
   m_TagString: Untagged
@@ -272,19 +271,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HealthRoom
   nextRoomButton: {fileID: 6087413716830872255}
   healButton: {fileID: 2464701914935390428}
---- !u!114 &-2744089423549742462
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2034651771185674310}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f6966d4e393b5214cb52ad9b9fbd23db, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DisplayRoomBackground
-  canvas: {fileID: 0}
 --- !u!1 &6110730267779288794
 GameObject:
   m_ObjectHideFlags: 0

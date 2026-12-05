@@ -17,7 +17,7 @@ public class RoomData : ScriptableObject
 {
     public RoomType roomType;
 
-    public Image background; // The background of the room
+    public Sprite background; // The background of the room
 
     // Only read on combat rooms
     public List<GameObject> enemyTypes = new List<GameObject>();
