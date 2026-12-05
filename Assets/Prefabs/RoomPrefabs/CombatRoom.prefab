@@ -603,7 +603,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_TargetDisplay: 0
 --- !u!114 &1078484775129242770
 MonoBehaviour:
@@ -655,6 +655,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6592653576961713105}
   - component: {fileID: 5155581799227908981}
+  - component: {fileID: 552086240509235536}
   m_Layer: 0
   m_Name: CombatRoom
   m_TagString: Untagged
@@ -692,3 +693,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
   nextRoomButton: {fileID: 6811300494391344870}
   completeRoomButton: {fileID: 7117730092896445122}
+--- !u!114 &552086240509235536
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8607341800246107014}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6966d4e393b5214cb52ad9b9fbd23db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DisplayRoomBackground
+  canvas: {fileID: 0}
