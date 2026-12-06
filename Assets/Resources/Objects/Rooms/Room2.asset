@@ -12,5 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83bdd0ace3e104547ac6b0ecce5ba897, type: 3}
   m_Name: Room2
   m_EditorClassIdentifier: Assembly-CSharp::RoomData
-  spawnOptions: []
-  roomType: 1
+  roomType: 2
+  background: {fileID: -5597773693364706979, guid: a1f2d05bc58a36b46aee8e76b3b4610a, type: 3}
+  enemyTypes: []

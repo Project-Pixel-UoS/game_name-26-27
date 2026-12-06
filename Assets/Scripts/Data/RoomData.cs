@@ -1,4 +1,6 @@
 using UnityEngine;
+using System.Collections.Generic;
+using UnityEngine.UI;
 
 [CreateAssetMenu(fileName = "RoomData", menuName = "Scriptable Objects/RoomData")]
 
@@ -13,9 +15,19 @@ using UnityEngine;
 /// </remarks>
 public class RoomData : ScriptableObject
 {
-    public GameObject[] enemyTypes = new GameObject[0];
     public RoomType roomType;
 
+    public Sprite background; // The background of the room
+
+    // Only read on combat rooms
+    public List<GameObject> enemyTypes = new List<GameObject>();
+
+    /// <summary>
+    /// Returns room type as a string
+    /// </summary>
+    /// <returns>
+    /// name of type as string
+    /// </returns>
     public string getRoomType()
     {
         string type = roomType.ToString();
@@ -28,6 +40,8 @@ public class RoomData : ScriptableObject
 /// </summary>
 public enum RoomType
 {
-    HEALING,
-    COMBAT
+    Healing,
+    Combat,
+    Lab
+
 }
