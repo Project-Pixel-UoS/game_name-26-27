@@ -14,6 +14,9 @@ public class PlayerHandAnimation : MonoBehaviour
     /// <summary>
     /// Sets up the listener to check if button is clicked 
     /// </summary>
+    /// <remarks>
+    /// Maintained by: Yi Zheng
+    /// </remarks>
     private void Awake()
     {
         playCardButton.onClick.AddListener(playCard);
