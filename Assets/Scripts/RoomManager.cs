@@ -157,6 +157,9 @@ public class RoomManager : MonoBehaviour
             if (mapping.type.ToString() == name)
             {
                 roomPrefab = Instantiate(mapping.prefab);
+
+                LoadBackground();
+
                 return true;
             }
         }
@@ -164,6 +167,24 @@ public class RoomManager : MonoBehaviour
         Debug.LogWarning(roomData.getRoomType() + " Does not have an associated prefab, cannot load.");
         return false;
         
+    }
+
+    /// <summary>
+    /// Loads the background image from the SO to the room prefab if background != null
+    /// </summary>
+    private void LoadBackground()
+    {
+        if (roomData.background == null) { return; }
+
+        if (roomPrefab.TryGetComponent<DisplayRoomBackground>(out DisplayRoomBackground background))
+        {
+            background.SetImage(roomData.background);
+        } else
+        {
+            // Create the background component if it does not exist on the room prefab
+            var newBackground = roomPrefab.AddComponent<DisplayRoomBackground>();
+            newBackground.SetImage(roomData.background);
+        }
     }
 
     /// <summary>
