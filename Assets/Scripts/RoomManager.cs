@@ -169,6 +169,9 @@ public class RoomManager : MonoBehaviour
         
     }
 
+    /// <summary>
+    /// Loads the background image from the SO to the room prefab if background != null
+    /// </summary>
     private void LoadBackground()
     {
         if (roomData.background == null) { return; }
@@ -178,6 +181,7 @@ public class RoomManager : MonoBehaviour
             background.SetImage(roomData.background);
         } else
         {
+            // Create the background component if it does not exist on the room prefab
             var newBackground = roomPrefab.AddComponent<DisplayRoomBackground>();
             newBackground.SetImage(roomData.background);
         }

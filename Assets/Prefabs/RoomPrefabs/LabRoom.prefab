@@ -287,7 +287,7 @@ Transform:
   m_GameObject: {fileID: 6266869296268059578}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1093.3163, y: 1168.197, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -320,7 +320,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f6966d4e393b5214cb52ad9b9fbd23db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DisplayRoomBackground
-  canvas: {fileID: 0}
 --- !u!1 &6303198203058354939
 GameObject:
   m_ObjectHideFlags: 0
