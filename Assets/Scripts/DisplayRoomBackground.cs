@@ -15,6 +15,10 @@ public class DisplayRoomBackground : MonoBehaviour
     private SpriteRenderer spriteRenderer; // renders background
     private Camera cam;
 
+    /// <summary>
+    /// Generate Sprite Renderer components on instantiation
+    /// Access camera reference
+    /// </summary>
     public void Awake()
     {
         cam = Camera.main;
@@ -34,14 +38,18 @@ public class DisplayRoomBackground : MonoBehaviour
     /// <param name="image"></param>
     public void SetImage(Sprite image)
     {
-        // call update
-        Debug.Log("Setting Image");
+        // Debug.Log("Setting Image");
 
         spriteRenderer.sprite = image;
 
         Fit();
     }
 
+    /// <summary>
+    /// Update the scaling of the renderer to fit the smallest axis to the screen size.
+    /// E.g If the image is taller than it is wide, it will be scaled so that the horizontal
+    /// width matches the width of the viewable screen.
+    /// </summary>
     private void Fit()
     {
         float camHeight = cam.orthographicSize * 2f;
