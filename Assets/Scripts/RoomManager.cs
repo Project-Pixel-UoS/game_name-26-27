@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System;
 
 /// <summary>
 /// A singleton to control the state and loading of rooms
@@ -20,6 +21,7 @@ public class RoomManager : MonoBehaviour
     // Stores the scriptable object RoomData
     private RoomData roomData;
     private GameObject roomPrefab;
+    
 
     /// <summary>
     /// setter function for the isCompleted variable.
@@ -66,11 +68,14 @@ public class RoomManager : MonoBehaviour
         }
     }
 
+
     /// <summary>
     /// Calls all processes to load the next room.
     /// </summary>
     private void LoadNextRoom()
     {
+        DeckManager.instance.ResetDecks();
+
         if (!LoadScriptableRoomObject())
         {
             // Quit if no Room Data object
@@ -123,6 +128,7 @@ public class RoomManager : MonoBehaviour
     /// Loads the corresponding room object for the current roomCounter.
     /// Logs a Warning if the room is not found.
     /// Sets room = null if not found.
+    /// Invokes onRoomLoad event
     /// </summary>
     /// <returns>
     /// True if successful, False if not.
@@ -136,7 +142,6 @@ public class RoomManager : MonoBehaviour
             Debug.LogWarning("No file found for room number " + roomCounter + ". Failed to load level.");
             return false;
         }
-
         roomData = room;
         return true;
     }
@@ -157,6 +162,9 @@ public class RoomManager : MonoBehaviour
             if (mapping.type.ToString() == name)
             {
                 roomPrefab = Instantiate(mapping.prefab);
+
+                LoadBackground();
+
                 return true;
             }
         }
@@ -164,6 +172,24 @@ public class RoomManager : MonoBehaviour
         Debug.LogWarning(roomData.getRoomType() + " Does not have an associated prefab, cannot load.");
         return false;
         
+    }
+
+    /// <summary>
+    /// Loads the background image from the SO to the room prefab if background != null
+    /// </summary>
+    private void LoadBackground()
+    {
+        if (roomData.background == null) { return; }
+
+        if (roomPrefab.TryGetComponent<DisplayRoomBackground>(out DisplayRoomBackground background))
+        {
+            background.SetImage(roomData.background);
+        } else
+        {
+            // Create the background component if it does not exist on the room prefab
+            var newBackground = roomPrefab.AddComponent<DisplayRoomBackground>();
+            newBackground.SetImage(roomData.background);
+        }
     }
 
     /// <summary>
@@ -191,6 +217,7 @@ public class RoomManager : MonoBehaviour
         if (roomPrefab != null)
         {
             roomController.OnRoomCompleted -= SetComplete;
+            roomData = null;
             roomController = null;
             Destroy(roomPrefab);
         }
