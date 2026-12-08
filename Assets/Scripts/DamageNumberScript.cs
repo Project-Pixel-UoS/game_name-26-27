@@ -11,7 +11,12 @@ public class DamageNumberScript : MonoBehaviour
     private float opacityReduction;
     private Color currentColor;
 
-    //Sets the text and opacity each time the script is enabled and disabled
+    //<summary>
+    //Ran each time the script is enabled and disabled
+    //Sets the text to be equal to the damage taken, which is passed to the method when called as an integer
+    //Sets the opacity to maximum and finds the amount to reduce the opacity by each frame.
+    //Enables the script so that Update can run each frame.
+    //<summary
     public void displayText(int damageTaken)
     {
         currentColor = damageText.color;
@@ -22,7 +27,10 @@ public class DamageNumberScript : MonoBehaviour
         this.enabled = true;
     }
 
-    // Update is called once per frame
+    //<summary>
+    //If opacity is above 0, then reduce the opacity by opacityReduction each frame.
+    //Will disable itself when opacity is 0 or below.
+    //</summary>
     void Update()
     {
         if (currentColor.a >= 0) {
