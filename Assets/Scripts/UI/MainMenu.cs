@@ -14,7 +14,6 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private GameObject settingsPanel;
     [SerializeField] private GameObject runSelectPanel;   
     [SerializeField] private Button resumeRunButton;      
-    [SerializeField] private bool hasSaveData; // Flag to check if there is an existing run
 
     public void Play()
     {
@@ -83,7 +82,7 @@ public class MainMenu : MonoBehaviour
     /// </summary>
     private bool HasSaveData()
     {
-        return hasSaveData; // later: check the save file exists
+        return PlayerSaver.SaveExists();
     }
 
 }
