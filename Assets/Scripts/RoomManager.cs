@@ -74,7 +74,13 @@ public class RoomManager : MonoBehaviour
     /// </summary>
     private void LoadNextRoom()
     {
-        DeckManager.instance.ResetDecks();
+        // Reset the deck manager if it exists, otherwise rooms wouldnt load
+        if (DeckManager.instance != null)
+        {
+            DeckManager.instance.ResetDecks();
+        } else {
+            Debug.LogWarning("DeckManager instance not found, skipping deck reset.");
+        }
 
         if (!LoadScriptableRoomObject())
         {

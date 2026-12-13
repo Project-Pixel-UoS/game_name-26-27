@@ -22,6 +22,11 @@ public class BattleManager : MonoBehaviour
     private int currentTurnNumber = 0;
     private bool isProcessingActions = false;
 
+    //All the enemies that are currently active in the battle, taken from EnemySpawner.cs
+    public List<GameObject> activeEnemies = new List<GameObject>(0);
+    //The enemy that will be hit by single-target attacks, like the basic Strike.
+    public GameObject targetedEnemy; 
+
     /// <summary>
     /// This is the queue of BattleActions that will be executed in order.
     /// </summary>
@@ -88,5 +93,36 @@ public class BattleManager : MonoBehaviour
         currentTurnNumber = 0;
         actionQueue.Clear();
         Debug.Log("Battle Manager says that a Battle Ended");
+        activeEnemies.Clear();
+        targetedEnemy = null;
+    }
+
+    public void AddEnemy(GameObject enemy)
+    {
+        if (enemy == null || activeEnemies.Contains(enemy))
+            return;
+
+        activeEnemies.Add(enemy);
+
+        if (targetedEnemy == null)
+            targetedEnemy = enemy;
+    }
+
+    public void RemoveEnemy(GameObject enemy)
+    {
+        activeEnemies.Remove(enemy);
+
+        if (targetedEnemy == enemy)
+        {
+            targetedEnemy = activeEnemies.Count > 0
+                ? activeEnemies[0]
+                : null;
+        }
+    }
+
+    public void SetTargetEnemy(GameObject enemy)
+    {
+        if (activeEnemies.Contains(enemy))
+            targetedEnemy = enemy;
     }
 }

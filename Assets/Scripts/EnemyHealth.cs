@@ -14,7 +14,7 @@ using UnityEngine;
 public class EnemyHealth : MonoBehaviour
 {
     
-    [SerializeField, Min(0f)] private float actionDelay = 1f;
+    [SerializeField, Min(0f)] private float actionDelay = 0.25f;
     [SerializeField] private TMP_Text statsText;
 
     private float maxHealth = 50;
@@ -129,6 +129,7 @@ public class EnemyHealth : MonoBehaviour
     private void Die()
     {
         isDead = true;
+        BattleManager.Instance.RemoveEnemy(gameObject);
         Destroy(gameObject);
     }
 }
