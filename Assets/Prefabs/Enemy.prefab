@@ -254,7 +254,6 @@ GameObject:
   - component: {fileID: 7772519701331583255}
   - component: {fileID: 3356683370934621212}
   - component: {fileID: -146313799566070101}
-  - component: {fileID: 6776311098547370897}
   - component: {fileID: 3109427231367196574}
   m_Layer: 0
   m_Name: Enemy
@@ -352,23 +351,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   actionDelay: 0.5
   statsText: {fileID: 2605240950409808260}
-  maxHealth: 50
-  currentHealth: 0
-  numberScript: {fileID: 0}
---- !u!114 &6776311098547370897
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4856643234292287252}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3909e74b23c0e5e4f859b2c1e0aab978, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ChangeHealthbar
-  healthBar: {fileID: 7427470748219699210}
-  healthText: {fileID: 4519399682239302481}
+  numberScript: {fileID: 3109427231367196574}
+  healthbarScript: {fileID: 4672328703915251010}
 --- !u!114 &3109427231367196574
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -618,19 +602,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5718234667119981833, guid: fbda7226f74acdc43857c6698c484418, type: 3}
       propertyPath: m_fontSize
-      value: 0.25
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 5718234667119981833, guid: fbda7226f74acdc43857c6698c484418, type: 3}
       propertyPath: m_fontSizeBase
-      value: 0.25
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 6633718426932041382, guid: fbda7226f74acdc43857c6698c484418, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 1.334
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 6633718426932041382, guid: fbda7226f74acdc43857c6698c484418, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 0.3004
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6633718426932041382, guid: fbda7226f74acdc43857c6698c484418, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8296917616863081398, guid: fbda7226f74acdc43857c6698c484418, type: 3}
       propertyPath: m_Name
@@ -639,8 +627,32 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8296917616863081398, guid: fbda7226f74acdc43857c6698c484418, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4672328703915251010}
   m_SourcePrefab: {fileID: 100100000, guid: fbda7226f74acdc43857c6698c484418, type: 3}
+--- !u!1 &200393347115535854 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8296917616863081398, guid: fbda7226f74acdc43857c6698c484418, type: 3}
+  m_PrefabInstance: {fileID: 8206510916878057048}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4672328703915251010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 200393347115535854}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3909e74b23c0e5e4f859b2c1e0aab978, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChangeHealthbar
+  healthBar: {fileID: 7427470748219699210}
+  healthText: {fileID: 4519399682239302481}
+  maxHealth: 50
+  currentHealth: 50
 --- !u!114 &4519399682239302481 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5718234667119981833, guid: fbda7226f74acdc43857c6698c484418, type: 3}
@@ -662,7 +674,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1653049185783303762, guid: fbda7226f74acdc43857c6698c484418, type: 3}
   m_PrefabInstance: {fileID: 8206510916878057048}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 200393347115535854}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}

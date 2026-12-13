@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83bdd0ace3e104547ac6b0ecce5ba897, type: 3}
   m_Name: Room3
   m_EditorClassIdentifier: Assembly-CSharp::RoomData
+  roomType: 1
+  background: {fileID: -8121723428338099925, guid: 126e86a6d3e41e7419baee96cd3714d4, type: 3}
   enemyTypes:
   - {fileID: 4856643234292287252, guid: ccad103ded9175a47800edb52fbb6fd7, type: 3}
   - {fileID: 4856643234292287252, guid: ccad103ded9175a47800edb52fbb6fd7, type: 3}
   - {fileID: 4856643234292287252, guid: ccad103ded9175a47800edb52fbb6fd7, type: 3}
-  roomType: 1

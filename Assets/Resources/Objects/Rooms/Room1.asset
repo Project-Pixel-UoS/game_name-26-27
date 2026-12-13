@@ -12,5 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83bdd0ace3e104547ac6b0ecce5ba897, type: 3}
   m_Name: Room1
   m_EditorClassIdentifier: Assembly-CSharp::RoomData
-  enemyTypes: []
   roomType: 0
+  background: {fileID: 4166713437288718688, guid: 364abea541747914b87657bb1b425c75, type: 3}
+  enemyTypes: []

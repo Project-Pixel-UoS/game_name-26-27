@@ -676,7 +676,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd51e20c7267e7b1f96c2b6ef1d2e31a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DisplayCardData
-  displayedData: {fileID: 11400000, guid: 68321468f761b0841bcb012168f3df60, type: 2}
+  displayedData: {fileID: 11400000, guid: 254ba169bc77a2b20b6ca4080e88e0ef, type: 2}
 --- !u!223 &6079267148111895625
 Canvas:
   m_ObjectHideFlags: 0
