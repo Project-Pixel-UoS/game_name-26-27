@@ -6091,6 +6091,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   pausemenu: {fileID: 2126172520}
   healthBar: {fileID: 0}
+  fuseMenu: {fileID: 0}
 --- !u!1 &1847029779
 GameObject:
   m_ObjectHideFlags: 0

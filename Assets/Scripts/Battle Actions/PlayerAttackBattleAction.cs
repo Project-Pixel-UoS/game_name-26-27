@@ -11,7 +11,7 @@ using UnityEngine;
 /// </remarks>
 public class PlayerAttackBattleAction : BaseBattleAction
 {   
-    public Enemy targetEnemy;
+    public EnemyHealth targetEnemy;
     public int damage;
 
     public override IEnumerator Execute()
