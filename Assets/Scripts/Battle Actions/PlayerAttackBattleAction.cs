@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using System.Collections.Generic;
 
 /// <summary>
 /// This class will be used when the player attacks an enemy.
@@ -9,6 +10,7 @@ using UnityEngine;
 /// <remarks>
 /// Maintained by: Michael Edems-Eze
 /// </remarks>
+[System.Serializable]
 public class PlayerAttackBattleAction : BaseBattleAction
 {   
     public GameObject targetEnemy;

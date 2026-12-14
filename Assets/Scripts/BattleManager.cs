@@ -13,6 +13,9 @@ using System.Collections.Generic;
 /// <remarks>
 /// Maintained by: Michael Edems-Eze
 /// </remarks>
+/// <todo>
+/// Implement turn changing, enemy targeting, and other battle flow logic.
+/// </todo>
 public class BattleManager : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -97,6 +100,10 @@ public class BattleManager : MonoBehaviour
         targetedEnemy = null;
     }
 
+    /// <summary>
+    /// This method will be called to add an enemy to the list of active enemies.
+    /// </summary>
+    /// <param name="enemy"> The enemy GameObject to add. </param>
     public void AddEnemy(GameObject enemy)
     {
         if (enemy == null || activeEnemies.Contains(enemy))
@@ -108,10 +115,15 @@ public class BattleManager : MonoBehaviour
             targetedEnemy = enemy;
     }
 
+    /// <summary>
+    ///  This method will be called to remove an enemy from the list of active enemies.
+    /// </summary>
+    /// <param name="enemy"> The enemy GameObject to remove. </param>
     public void RemoveEnemy(GameObject enemy)
     {
         activeEnemies.Remove(enemy);
 
+        // If the removed enemy was the targeted enemy, set the targeted enemy to null or to another active enemy if available
         if (targetedEnemy == enemy)
         {
             targetedEnemy = activeEnemies.Count > 0
@@ -120,9 +132,34 @@ public class BattleManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// This method will be called to set the targeted enemy.
+    /// </summary>
+    /// <param name="enemy"> The enemy GameObject to target. </param>
     public void SetTargetEnemy(GameObject enemy)
     {
         if (activeEnemies.Contains(enemy))
             targetedEnemy = enemy;
     }
+
+    /// <summary>
+    /// Allow enemies to play their actions.
+    /// </summary>
+    public void PlayEnemyActions()
+    {
+        Debug.Log("Battle Manager says that the enemies are playing their actions");
+        foreach (GameObject enemy in activeEnemies)
+        {
+            if (enemy == null)
+                continue;
+
+            EnemyBehaviour enemyBehaviour = enemy.GetComponent<EnemyBehaviour>();
+
+            if (enemyBehaviour != null)
+            {
+                enemyBehaviour.PlayNextAction();
+            }
+        }
+    }
+
 }
