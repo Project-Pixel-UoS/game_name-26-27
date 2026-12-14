@@ -5,7 +5,7 @@ using UnityEditor;
 #endif
 
 /// <summary>
-/// Saves the player stats to a JSON file in resources and reports whether a save exists.
+/// Saves the player stats to a JSON file in resources and checks whether a save exists
 /// </summary>
 /// <remarks>
 /// Maintained by: Ayaan Hossain    
@@ -28,12 +28,12 @@ public class PlayerSaver : MonoBehaviour
         public double currentMoney;
     }
 
-    private void Awake() //add comment for what this does
+    private void Awake() //finds PlayerStats on same object so SaveGame can read from it
     {
         playerStats = GetComponent<PlayerStats>();
     }
 
-    [ContextMenu("Save Game")] //idk what this does either
+    [ContextMenu("Save Game")] //adds right click button to inspector for saving game in testing 
     public void SaveGame()
     {
         PlayerSaveData data = new PlayerSaveData //creates object from blueprint and gets all data 
@@ -56,7 +56,7 @@ public class PlayerSaver : MonoBehaviour
         Debug.Log("Game saved."); //remove later 
     }
 
-    public static bool SaveExists() // returns true or false 
+    public static bool SaveExists() //returns true if save file exists 
     {
 #if UNITY_EDITOR
         return File.Exists(Path.Combine(Application.dataPath, "Resources", SaveFileName + ".json"));
