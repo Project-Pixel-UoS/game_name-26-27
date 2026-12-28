@@ -85,6 +85,7 @@ public class EnemySpawner : RoomCompletedCaller
         foreach (GameObject enemy in enemySpawnList)
         {
             GameObject _enemy = Instantiate(enemy);
+            BattleManager.Instance.AddEnemy(_enemy);
             _enemy.transform.parent = parentTransform;
             activeEnemies.Add(_enemy);
 

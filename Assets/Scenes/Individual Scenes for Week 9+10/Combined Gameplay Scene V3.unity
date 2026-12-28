@@ -3022,6 +3022,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &752304266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 752304258}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6afabcaf2926415d80e8cfc66654c903, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HandCardView
 --- !u!4 &781465482 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2739166690475389820, guid: ccee6973a8fcac14fbd6b4669e937bfa, type: 3}
@@ -3954,6 +3966,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1058423948}
   m_CullTransparentMesh: 1
+--- !u!114 &1058423956
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1058423948}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6afabcaf2926415d80e8cfc66654c903, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HandCardView
 --- !u!1 &1059678231
 GameObject:
   m_ObjectHideFlags: 0
@@ -6852,6 +6876,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3655631171106493248, guid: 6a1614b7d7f42cd4aa0b0dbd507edd0f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 752304260}
+    - targetCorrespondingSourceObject: {fileID: 3655631171106493248, guid: 6a1614b7d7f42cd4aa0b0dbd507edd0f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 752304266}
   m_SourcePrefab: {fileID: 100100000, guid: 6a1614b7d7f42cd4aa0b0dbd507edd0f, type: 3}
 --- !u!1001 &1678253514
 PrefabInstance:
@@ -7018,6 +7045,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3655631171106493248, guid: 243b6b1e45557af40b956a4bec1b26e8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1678253525}
+    - targetCorrespondingSourceObject: {fileID: 3655631171106493248, guid: 243b6b1e45557af40b956a4bec1b26e8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1678253528}
   m_SourcePrefab: {fileID: 100100000, guid: 243b6b1e45557af40b956a4bec1b26e8, type: 3}
 --- !u!224 &1678253515 stripped
 RectTransform:
@@ -7140,6 +7170,18 @@ MonoBehaviour:
   hand: {fileID: 1702700692}
   fuseMenu: {fileID: 1388703715}
   fusionManager: {fileID: 1458808265}
+--- !u!114 &1678253528
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1678253516}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6afabcaf2926415d80e8cfc66654c903, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HandCardView
 --- !u!1 &1702700692
 GameObject:
   m_ObjectHideFlags: 0
@@ -8674,6 +8716,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3655631171106493248, guid: 2c5f94c929ae6e84295cd42911932266, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1058423950}
+    - targetCorrespondingSourceObject: {fileID: 3655631171106493248, guid: 2c5f94c929ae6e84295cd42911932266, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1058423956}
   m_SourcePrefab: {fileID: 100100000, guid: 2c5f94c929ae6e84295cd42911932266, type: 3}
 --- !u!1 &2036222201
 GameObject:
