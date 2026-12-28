@@ -62,11 +62,17 @@ public class FuseCardsResult : MonoBehaviour
         // Display the correct data on the fused card
         fusedCardGO.GetComponent<DisplayCardData>().displayedData = fusedCard;
 
-        fusedCardGO.AddComponent<Button>();
-        fusedCardGO.AddComponent<Image>();
-        fusedCardGO.GetComponent<Image>().color = new Color(1f, 1f, 1f, 0f); // Set the image to be transparent
+        if (fusedCardGO.GetComponent<Button>() == null)
+            fusedCardGO.AddComponent<Button>();
 
-        fusedCardGO.AddComponent<FuseCardsSelect>(); // Add the FuseCardsSelect script so it can be clicked and moved back to the hand
+        if (fusedCardGO.GetComponent<Image>() == null)
+        {
+            fusedCardGO.AddComponent<Image>();
+            fusedCardGO.GetComponent<Image>().color = new Color(1f, 1f, 1f, 0f);
+        }
+
+        if (fusedCardGO.GetComponent<FuseCardsSelect>() == null)
+            fusedCardGO.AddComponent<FuseCardsSelect>();
 
         fusedCardGO.gameObject.tag = "Card"; // Set the tag to "Card" so it can be moved back to the hand
         FuseCardsSelect fuseSelect = fusedCardGO.GetComponent<FuseCardsSelect>();
