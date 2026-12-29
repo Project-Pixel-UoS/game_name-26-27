@@ -1,0 +1,90 @@
+using System;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.UI;
+
+/// <summary>
+/// Settings Panel Script to adjust volumes.
+/// </summary>
+/// <remarks>
+/// Maintained by: Alvin Michael Bijo
+/// </remarks>
+public class SettingsScriptTest : MonoBehaviour
+{
+    // Instances of respective sliders
+    public Slider musicSlider;
+    public Slider sFXSlider;
+    public Slider masterSlider;
+
+    [SerializeField] private GameObject previousPanel;
+    [SerializeField] private AudioClip buttonSound;
+    [SerializeField] private AudioClip[] buttonSounds;
+    [SerializeField] private AudioClip musicTest;
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        // Set the volumes according to Player Prefs on start
+        masterSlider.value = 0.8f;
+        sFXSlider.value = 0.8f;
+        musicSlider.value = 0.8f;
+
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+
+    }
+
+    /// <summary>
+    /// Method to allow user to change the Master volume
+    /// </summary>
+    /// <param name="volume">The volume set by user</param>
+    public void SetMasterSlider(float volume)
+    {
+        AudioManager.instance.SetMasterVolume(volume);
+    }
+
+    /// <summary>
+    /// Method to allow user to change the SFX volume
+    /// </summary>
+    /// <param name="volume">The volume set by user</param>
+    public void SetSFXSlider(float volume)
+    {
+        AudioManager.instance.SetSFXVolume(volume);
+    }
+
+    /// <summary>
+    /// Method to allow user to change the Music volume
+    /// </summary>
+    /// <param name="volume"></param>
+    public void SetMusicSlider(float volume)
+    {
+        AudioManager.instance.SetMusicVolume(volume);
+    }
+
+    /// <summary>
+    /// Method to close the settings panel
+    /// </summary>
+    public void CloseSettings()
+    {
+        gameObject.SetActive(false);
+        previousPanel.SetActive(true);
+    }
+
+    public void TestSFX()
+    {
+        AudioManager.instance.PlayRandomSFXClip(buttonSounds, transform, 1f, true);
+    }
+
+    public void TestMusic()
+    {
+        AudioManager.instance.PlayMusic(musicTest, 1f, false, UnityEngine.Random.Range(1f,1.3f));
+    }
+
+    public void StopMusic()
+    {
+        AudioManager.instance.StopMusic();
+    }
+}
