@@ -7,6 +7,7 @@ using UnityEngine.UI;
 /// </summary>
 /// <remarks>
 /// Run/Select Panel and functions maintained by: Ayaan H
+/// 
 /// </remarks> 
 public class MainMenu : MonoBehaviour
 {
@@ -15,7 +16,7 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private GameObject runSelectPanel;   
     [SerializeField] private Button resumeRunButton;      
     [SerializeField] private bool hasSaveData; // Flag to check if there is an existing run
-
+    [SerializeField] private string newRunScene = "Combined Gameplay Scene V3"; // String for the scene to load to start a new run
     public void Play()
     {
         // Show the run select panel instead of loading the scene directly
@@ -38,7 +39,7 @@ public class MainMenu : MonoBehaviour
     /// </summary>
     public void StartNewRun()
     {
-        SceneTransition.instance.TransitionScene("Scene 1");
+        SceneTransition.instance.TransitionScene(newRunScene);
     }
 
     /// <summary>
@@ -47,7 +48,7 @@ public class MainMenu : MonoBehaviour
     public void ResumeRun()
     {
         // For now this does the same as Start New Run
-        SceneTransition.instance.TransitionScene("Scene 1");
+        SceneTransition.instance.TransitionScene(newRunScene);
     }
 
     public void Settings()
