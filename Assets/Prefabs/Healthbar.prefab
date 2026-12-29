@@ -333,6 +333,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3360237224260476348}
   - component: {fileID: 1653049185783303762}
+  - component: {fileID: 8312911442537293123}
   m_Layer: 5
   m_Name: Healthbar
   m_TagString: Untagged
@@ -413,3 +414,19 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8312911442537293123
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8296917616863081398}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3909e74b23c0e5e4f859b2c1e0aab978, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChangeHealthbar
+  healthBar: {fileID: 1653049185783303762}
+  healthText: {fileID: 5718234667119981833}
+  maxHealth: 50
+  currentHealth: 50
