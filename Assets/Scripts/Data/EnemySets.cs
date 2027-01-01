@@ -10,7 +10,7 @@ using UnityEngine;
 
 public class EnemySets : ScriptableObject
 {
-    public List<EnemySet> enemySets = new List<EnemySet>();
+    public List<EnemySet> enemyOptions = new List<EnemySet>();
 }
 
 /// <summary>
@@ -20,5 +20,5 @@ public class EnemySets : ScriptableObject
 [Serializable]
 public class EnemySet
 {
-    public List<GameObject> set = new List<GameObject>();
+    public List<GameObject> enemyOption = new List<GameObject>();
 }
