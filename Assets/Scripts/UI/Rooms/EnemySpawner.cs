@@ -24,7 +24,7 @@ public class EnemySpawner : RoomCompletedCaller
     /// <summary>
     /// Subscribes next room to the on click event for next room
     /// </summary>
-    private void Start()
+    public virtual void Start()
     {
         // Cos its inherited this method doesn't show up in inspector
         nextRoomButton.onClick.AddListener(NextRoom);
@@ -34,7 +34,7 @@ public class EnemySpawner : RoomCompletedCaller
     /// Invokes the completed event when all enemies are dead.
     /// This will be more useful when battling works
     /// </summary>
-    private void Update()
+    public virtual void Update()
     {
         if (activeEnemies.Count <= 0 && !RoomManager.instance.isCompleted) { InvokeCompleted(); }
 

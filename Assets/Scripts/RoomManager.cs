@@ -16,10 +16,13 @@ public class RoomManager : MonoBehaviour
 
     // Stores which room types link to which room prefab
     [SerializeField] private RoomToPrefab[] mappingList;
+    // Stores the map for which background goes to which room type
+    // definition
+
     // Stores the active room controller such as EnemySpawner
     private RoomCompletedCaller roomController;
     // Stores the scriptable object RoomData
-    private RoomData roomData;
+    private RoomType roomType;
     private GameObject roomPrefab;
     
 
@@ -36,9 +39,9 @@ public class RoomManager : MonoBehaviour
     /// </returns>
     public string GetRoomType()
     {
-        if (roomData != null)
+        if (roomType != null)
         {
-            return roomData.getRoomType();
+            return roomType.ToString();
         }
 
         return null;
@@ -103,7 +106,7 @@ public class RoomManager : MonoBehaviour
 
         // TODO: Check if room controller is of enemySpawner type
 
-        Debug.Log("Room " + roomCounter + " Loaded of type " + roomData.getRoomType() + " Successfully.");
+        Debug.Log("Room " + roomCounter + " Loaded of type " + GetRoomType() + " Successfully.");
             
     }
 
@@ -121,7 +124,7 @@ public class RoomManager : MonoBehaviour
         if (roomController is EnemySpawner)
         {
             EnemySpawner _roomController = (EnemySpawner)roomController;
-            _roomController.SetEnemyList(roomData.enemyTypes);
+            //_roomController.SetEnemyList(roomData.enemyTypes);
             _roomController.spawnEnemies(roomPrefab.transform);
         }
         
@@ -141,14 +144,14 @@ public class RoomManager : MonoBehaviour
     /// </returns>
     private bool LoadScriptableRoomObject()
     {
-        var room = Resources.Load<RoomData>("Objects/Rooms/Room" + roomCounter);
+        var room = Resources.Load<PathData>("Objects/Rooms/Room" + roomCounter);
 
         if (room == null)
         {
             Debug.LogWarning("No file found for room number " + roomCounter + ". Failed to load level.");
             return false;
         }
-        roomData = room;
+        //roomData = room;
         return true;
     }
 
@@ -161,7 +164,7 @@ public class RoomManager : MonoBehaviour
     private bool LoadPrefabRoom()
     {
         // Load Correct prefab
-        string name = roomData.getRoomType();
+        string name = GetRoomType();
 
         foreach (RoomToPrefab mapping in mappingList)
         {
@@ -174,10 +177,9 @@ public class RoomManager : MonoBehaviour
                 return true;
             }
         }
-        
-        Debug.LogWarning(roomData.getRoomType() + " Does not have an associated prefab, cannot load.");
+
+        Debug.LogWarning(GetRoomType() + " Does not have an associated prefab, cannot load.");
         return false;
-        
     }
 
     /// <summary>
@@ -185,17 +187,17 @@ public class RoomManager : MonoBehaviour
     /// </summary>
     private void LoadBackground()
     {
-        if (roomData.background == null) { return; }
+        //if (roomData.background == null) { return; }
 
-        if (roomPrefab.TryGetComponent<DisplayRoomBackground>(out DisplayRoomBackground background))
-        {
-            background.SetImage(roomData.background);
-        } else
-        {
-            // Create the background component if it does not exist on the room prefab
-            var newBackground = roomPrefab.AddComponent<DisplayRoomBackground>();
-            newBackground.SetImage(roomData.background);
-        }
+        //if (roomPrefab.TryGetComponent<DisplayRoomBackground>(out DisplayRoomBackground background))
+        //{
+        //    background.SetImage(roomData.background);
+        //} else
+        //{
+        //    // Create the background component if it does not exist on the room prefab
+        //    var newBackground = roomPrefab.AddComponent<DisplayRoomBackground>();
+        //    newBackground.SetImage(roomData.background);
+        //}
     }
 
     /// <summary>
@@ -223,7 +225,7 @@ public class RoomManager : MonoBehaviour
         if (roomPrefab != null)
         {
             roomController.OnRoomCompleted -= SetComplete;
-            roomData = null;
+            roomType = RoomType.None;
             roomController = null;
             Destroy(roomPrefab);
         }
