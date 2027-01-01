@@ -703,5 +703,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e7b335550a4d28439fce987e3658a3f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossRoom
-  nextRoomButton: {fileID: 0}
-  completeRoomButton: {fileID: 0}
+  nextRoomButton: {fileID: 6811300494391344870}
+  completeRoomButton: {fileID: 7117730092896445122}
