@@ -7439,9 +7439,13 @@ MonoBehaviour:
   - type: 0
     prefab: {fileID: 2034651771185674310, guid: 20aa6466b940cd94daab710c5067a908, type: 3}
   - type: 2
-    prefab: {fileID: 6266869296268059578, guid: 94c0fe3115385c543bc3db51d279301b, type: 3}
+    prefab: {fileID: 2034651771185674310, guid: f4f08171b4412cf4cb3f7ea546519b6f, type: 3}
   - type: 1
     prefab: {fileID: 8607341800246107014, guid: ef7acefcc0f5a4f44a6fc3a84888ede3, type: 3}
+  - type: 4
+    prefab: {fileID: 8607341800246107014, guid: 85db9326240fffd4996d9de5f80662a5, type: 3}
+  - type: 3
+    prefab: {fileID: 2034651771185674310, guid: 0d408469ceb34c04ab3d63075068fd82, type: 3}
 --- !u!4 &1819424061
 Transform:
   m_ObjectHideFlags: 0

@@ -12,3 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b24c6dd82e8599549943b71d4338dde1, type: 3}
   m_Name: RoomBackgroundData1
   m_EditorClassIdentifier: Assembly-CSharp::RoomBackgroundData
+  mapping:
+  - roomType: 1
+    background: {fileID: -8121723428338099925, guid: 126e86a6d3e41e7419baee96cd3714d4, type: 3}
+  - roomType: 2
+    background: {fileID: 4166713437288718688, guid: 364abea541747914b87657bb1b425c75, type: 3}
+  - roomType: 0
+    background: {fileID: -5597773693364706979, guid: a1f2d05bc58a36b46aee8e76b3b4610a, type: 3}
+  - roomType: 3
+    background: {fileID: -5597773693364706979, guid: a1f2d05bc58a36b46aee8e76b3b4610a, type: 3}
+  - roomType: 4
+    background: {fileID: -8121723428338099925, guid: 126e86a6d3e41e7419baee96cd3714d4, type: 3}
