@@ -27,7 +27,7 @@ public class RoomManager : MonoBehaviour
     private List<EnemySet> enemyOptions;
 
     // Stores the map for which background goes to which room type
-    private Dictionary<RoomType, Sprite> backgroundMap;
+    private Dictionary<RoomType, Sprite> backgroundMap = new Dictionary<RoomType, Sprite>();
     // Stores which room types link to which room prefab
     [SerializeField] private RoomToPrefab[] mappingList;
     // Stores the active room controller such as EnemySpawner
@@ -122,7 +122,7 @@ public class RoomManager : MonoBehaviour
             backgroundMap[item.roomType] = item.background;
         }
 
-        LoadNextRoom();
+        LoadNextRoom(pathA[0]);
     }
 
     private bool LoadEnemyOptions()
@@ -244,7 +244,7 @@ public class RoomManager : MonoBehaviour
     /// <summary>
     /// Calls all processes to load the next room.
     /// </summary>
-    private void LoadNextRoom()
+    private void LoadNextRoom(RoomType roomType)
     {
         // Reset the deck manager if it exists, otherwise rooms wouldnt load
         if (DeckManager.instance != null)
@@ -254,12 +254,12 @@ public class RoomManager : MonoBehaviour
             Debug.LogWarning("DeckManager instance not found, skipping deck reset.");
         }
 
-
-        if (!LoadRoomType())
+        if (roomType == RoomType.None)
         {
-            // Quit if no Room Data object
-            Debug.LogWarning("No room data loaded");
-            return;
+            this.roomType = pathA[roomCounter-1];
+        } else
+        {
+            this.roomType = roomType;
         }
         
         if (!LoadPrefabRoom())
@@ -274,8 +274,6 @@ public class RoomManager : MonoBehaviour
             Debug.LogWarning("No RoomCompletedCaller component found on prefab to set room completed.");
         }
 
-        // TODO: Check if room controller is of enemySpawner type
-
         Debug.Log("Room " + roomCounter + " Loaded of type " + GetRoomType() + " Successfully.");
             
     }
@@ -284,7 +282,7 @@ public class RoomManager : MonoBehaviour
     /// Attemps to find the event Caller
     /// </summary>
     /// <returns></returns>
-    public bool LoadRoomController()
+    private bool LoadRoomController()
     {
         // fetch RoomFinishCaller and subscribe
         roomController = roomPrefab.GetComponent<RoomCompletedCaller>();
@@ -369,14 +367,14 @@ public class RoomManager : MonoBehaviour
     /// Increments the room counter and triggers the load of the new room Data.
     /// If the last room was the last room in the path go to a new area.
     /// </summary>
-    public void NextRoom()
+    public void NextRoom(RoomType typeOfRoom = RoomType.None)
     {
         if (isCompleted)
         {
             UnloadRoom();
             roomCounter++;
             isCompleted = false;
-            LoadNextRoom();
+            LoadNextRoom(typeOfRoom);
         } else
         {
             Debug.LogWarning("Room " + roomCounter + " not completed, cannot move to next room.");
