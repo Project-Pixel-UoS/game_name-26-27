@@ -11,7 +11,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "SequencesData", menuName = "Scriptable Objects/Sequences")]
 public class SequencesData : ScriptableObject
 {
-    public List<SequencePaths> Sequences = new List<SequencePaths>();
+    public List<Sequence> sequencesList = new List<Sequence>();
 }
 
 /// <summary>
@@ -19,7 +19,7 @@ public class SequencesData : ScriptableObject
 /// must be the same length otherwise an error will be thrown.
 /// </summary>
 [Serializable]
-public class SequencePaths
+public class Sequence
 {
     public PathData first;
     public PathData second;

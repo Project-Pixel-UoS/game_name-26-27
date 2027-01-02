@@ -5,5 +5,5 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "BossSet", menuName = "Scriptable Objects/BossSet")]
 public class BossSet : ScriptableObject
 {
-    public List<GameObject> bossOptions = new List<GameObject>();
+    public List<GameObject> bosses = new List<GameObject>();
 }

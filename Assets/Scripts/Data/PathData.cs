@@ -8,6 +8,10 @@ using System.Collections.Generic;
 /// It is worth noting that room manager expects their to be a fight room at the start
 /// and a boss room at the end. If these are not present an error will be thrown.
 /// </para>
+/// <para>
+/// To whoever apart from me that creates these objects, do not add split rooms yourself,
+/// this is done on loading in the room manager.
+/// </para>
 /// </summary>
 /// <remarks>
 /// Maintained by: Bailey Stewart
