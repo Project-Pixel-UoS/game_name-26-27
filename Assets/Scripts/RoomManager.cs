@@ -169,27 +169,32 @@ public class RoomManager : MonoBehaviour
     private void InsertSplitRooms()
     {
         // First go through pathA starting after the first fight room
-        pathA = InsertSplits(pathA);
+        pathA = InsertSplits(pathA, pathB);
 
         // then go through pathB starting after the first fight room
-        pathB = InsertSplits(pathB);
+        pathB = InsertSplits(pathB, pathA);
     }
 
     /// <summary>
-    /// Takes a path and inserts split rooms between every room after the first one.
+    /// Takes a path and inserts split rooms between every room after the first one where the 
+    /// other path's choice differs to the next room on the current path.
     /// </summary>
-    /// <param name="path">The path that has splits added to it.</param>
-    /// <returns>The new path</returns>
-    private List<RoomType> InsertSplits(List<RoomType> path)
+    /// <param name="mainPath">The main path that the splits are inserted between</param>
+    /// <param name="subPath">The path that is compared</param>
+    /// <returns>The new path built from mainPath</returns>
+    private List<RoomType> InsertSplits(List<RoomType> mainPath, List<RoomType> subPath)
     {
-        List<RoomType> newPathA = new List<RoomType>() { path[0] };
-        for (int i = 1; i < path.Count; i++)
+        List<RoomType> newPath = new List<RoomType>() { mainPath[0] };
+        for (int i = 1; i < mainPath.Count; i++)
         {
-            newPathA.Add(RoomType.Split);
-            newPathA.Add(path[i]);
+            if (subPath[i] != mainPath[i])
+            {
+                newPath.Add(RoomType.Split);
+            }
+            newPath.Add(mainPath[i]);
         }
 
-        return newPathA;
+        return newPath;
     }
 
     private bool LoadPaths()
