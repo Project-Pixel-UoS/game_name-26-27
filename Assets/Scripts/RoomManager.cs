@@ -1,4 +1,5 @@
 using UnityEngine;
+using Random = UnityEngine.Random;
 using System.Collections.Generic;
 using System;
 
@@ -12,13 +13,23 @@ public class RoomManager : MonoBehaviour
 {
     public static RoomManager instance { get; private set; }
     public int roomCounter { get; private set; } = 1;
+    public int areaCounter { get; private set; } = 1;
     public bool isCompleted { get; private set; } = false;
 
+
+    // A list of the sequences and background maps for each area
+    [SerializeField] private AreasData areasData;
+    private Area currentArea;
+    // Stores the loaded paths for this area
+    private List<RoomType> pathA;
+    private List<RoomType> pathB;
+    private List<GameObject> bossOptions;
+    private List<EnemySet> enemyOptions;
+
+    // Stores the map for which background goes to which room type
+    private Dictionary<RoomType, Sprite> backgroundMap;
     // Stores which room types link to which room prefab
     [SerializeField] private RoomToPrefab[] mappingList;
-    // Stores the map for which background goes to which room type
-    // definition
-
     // Stores the active room controller such as EnemySpawner
     private RoomCompletedCaller roomController;
     // Stores the scriptable object RoomData
@@ -39,7 +50,7 @@ public class RoomManager : MonoBehaviour
     /// </returns>
     public string GetRoomType()
     {
-        if (roomType != null)
+        if (roomType != RoomType.None)
         {
             return roomType.ToString();
         }
@@ -67,10 +78,163 @@ public class RoomManager : MonoBehaviour
         else
         {
             instance = this;
-            LoadNextRoom();
+            LoadNextArea();
         }
     }
 
+    private void LoadNextArea()
+    {
+        // If there are no areas or all areas have been loaded
+        if (areaCounter > areasData.areas.Count)
+        {
+            Debug.Log("There are no more areas to load");
+            return;
+        }
+
+        currentArea = areasData.areas[areaCounter - 1];
+
+        if (!LoadPaths())
+        {
+            return;
+        }
+
+        InsertSplitRooms();
+        foreach (RoomType type in pathA)
+        {
+            Debug.Log(type.ToString());
+        }
+
+        bossOptions = currentArea.bossOptions.bosses; //SO.SO.list
+        if (bossOptions.Count == 0)
+        {
+            Debug.LogError("No Boss options available to choose from");
+            return;
+        }
+
+        if (!LoadEnemyOptions())
+        {
+            return;
+        }
+
+        backgroundMap.Clear();
+        foreach (RoomTypeToBackground item in currentArea.backgroundOptions.mapping)
+        {
+            backgroundMap[item.roomType] = item.background;
+        }
+
+        LoadNextRoom();
+    }
+
+    private bool LoadEnemyOptions()
+    {
+        enemyOptions = currentArea.enemySetOptions.enemySets;
+
+        if (enemyOptions.Count == 0)
+        {
+            Debug.LogError("No enemy set options to choose from for this area");
+            return false;
+        }
+
+        foreach (EnemySet set in enemyOptions)
+        {
+            if (set.enemyOption.Count == 0)
+            {
+                Debug.LogError("An enemy option is empty");
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private Sequence LoadSequences()
+    {
+        var sequencesList = currentArea.sequences.sequencesList;
+
+        if (sequencesList == null || sequencesList.Count == 0)
+        {
+            Debug.LogError("There are no available sequences for this area");
+            return null;
+        }
+
+        int numSequences = currentArea.sequences.sequencesList.Count;
+        Sequence sequence = currentArea.sequences.sequencesList[Random.Range(0, numSequences)];
+
+        return sequence;
+    }
+
+    /// <summary>
+    /// Inserts split rooms before every room apart from the first room for both paths.
+    /// </summary>
+    private void InsertSplitRooms()
+    {
+        // First go through pathA starting after the first fight room
+        pathA = InsertSplits(pathA);
+
+        // then go through pathB starting after the first fight room
+        pathB = InsertSplits(pathB);
+    }
+
+    /// <summary>
+    /// Takes a path and inserts split rooms between every room after the first one.
+    /// </summary>
+    /// <param name="path">The path that has splits added to it.</param>
+    /// <returns>The new path</returns>
+    private List<RoomType> InsertSplits(List<RoomType> path)
+    {
+        List<RoomType> newPathA = new List<RoomType>() { path[0] };
+        for (int i = 1; i < path.Count; i++)
+        {
+            newPathA.Add(RoomType.Split);
+            newPathA.Add(path[i]);
+        }
+
+        return newPathA;
+    }
+
+    private bool LoadPaths()
+    {
+        Sequence currentSequence = LoadSequences();
+        if (currentSequence == null) { return false; }
+
+        if (currentSequence.first == null || currentSequence.second == null)
+        {
+            Debug.LogError("A path is missing from the sequence");
+            return false;
+        }
+
+        pathA = currentSequence.first.rooms;
+        pathB = currentSequence.second.rooms;
+
+        int sizeA = pathA.Count;
+        int sizeB = pathB.Count;
+
+        if (sizeA == 0 || sizeB == 0)
+        {
+            Debug.LogError("At least one path is empty");
+            return false;
+        }
+
+        if (sizeA != sizeB) 
+        { 
+            Debug.LogError("Paths are not equal size, trimming largest path to fit");
+            return false;
+        }
+
+        if (pathA[^1] != RoomType.Boss || pathB[^1] != RoomType.Boss)
+        {
+            Debug.LogError("At least one path does not end in a Boss battle");
+            return false;
+        }
+
+        if (pathA[0] != RoomType.Combat || pathB[0] != RoomType.Combat)
+        {
+            Debug.LogError("At least one path does not start with a fight room");
+            return false;
+        }
+      
+        return true;
+    }
 
     /// <summary>
     /// Calls all processes to load the next room.
@@ -85,7 +249,8 @@ public class RoomManager : MonoBehaviour
             Debug.LogWarning("DeckManager instance not found, skipping deck reset.");
         }
 
-        if (!LoadScriptableRoomObject())
+
+        if (!LoadRoomType())
         {
             // Quit if no Room Data object
             Debug.LogWarning("No room data loaded");
@@ -142,17 +307,9 @@ public class RoomManager : MonoBehaviour
     /// <returns>
     /// True if successful, False if not.
     /// </returns>
-    private bool LoadScriptableRoomObject()
+    private bool LoadRoomType()
     {
-        var room = Resources.Load<PathData>("Objects/Rooms/Room" + roomCounter);
-
-        if (room == null)
-        {
-            Debug.LogWarning("No file found for room number " + roomCounter + ". Failed to load level.");
-            return false;
-        }
-        //roomData = room;
-        return true;
+        return false;
     }
 
     /// <summary>
@@ -187,21 +344,25 @@ public class RoomManager : MonoBehaviour
     /// </summary>
     private void LoadBackground()
     {
-        //if (roomData.background == null) { return; }
+        if (!backgroundMap.ContainsKey(roomType)) { return; }
 
-        //if (roomPrefab.TryGetComponent<DisplayRoomBackground>(out DisplayRoomBackground background))
-        //{
-        //    background.SetImage(roomData.background);
-        //} else
-        //{
-        //    // Create the background component if it does not exist on the room prefab
-        //    var newBackground = roomPrefab.AddComponent<DisplayRoomBackground>();
-        //    newBackground.SetImage(roomData.background);
-        //}
+        var bg = backgroundMap[roomType];
+
+        if (roomPrefab.TryGetComponent<DisplayRoomBackground>(out DisplayRoomBackground background))
+        {
+            background.SetImage(bg);
+        }
+        else
+        {
+            // Create the background component if it does not exist on the room prefab
+            var newBackground = roomPrefab.AddComponent<DisplayRoomBackground>();
+            newBackground.SetImage(bg);
+        }
     }
 
     /// <summary>
     /// Increments the room counter and triggers the load of the new room Data.
+    /// If the last room was the last room in the path go to a new area.
     /// </summary>
     public void NextRoom()
     {
