@@ -99,10 +99,6 @@ public class RoomManager : MonoBehaviour
         }
 
         InsertSplitRooms();
-        foreach (RoomType type in pathA)
-        {
-            Debug.Log(type.ToString());
-        }
 
         bossOptions = currentArea.bossOptions.bosses; //SO.SO.list
         if (bossOptions.Count == 0)
@@ -222,7 +218,7 @@ public class RoomManager : MonoBehaviour
 
         if (sizeA != sizeB) 
         { 
-            Debug.LogError("Paths are not equal size, trimming largest path to fit");
+            Debug.LogError("Paths are not equal size");
             return false;
         }
 
@@ -244,6 +240,7 @@ public class RoomManager : MonoBehaviour
     /// <summary>
     /// Calls all processes to load the next room.
     /// </summary>
+    /// <param name="roomType">The type of the next room to load</param>
     private void LoadNextRoom(RoomType roomType)
     {
         // Reset the deck manager if it exists, otherwise rooms wouldnt load
@@ -288,31 +285,25 @@ public class RoomManager : MonoBehaviour
         roomController = roomPrefab.GetComponent<RoomCompletedCaller>();
 
         if (roomController == null) { return false; }
-
-        if (roomController is EnemySpawner)
-        {
-            EnemySpawner _roomController = (EnemySpawner)roomController;
-            //_roomController.SetEnemyList(roomData.enemyTypes);
-            _roomController.spawnEnemies(roomPrefab.transform);
-        }
         
         // Subscribe to the room completed event
         roomController.OnRoomCompleted += SetComplete;
         return true;
     }
 
-    /// <summary>
-    /// Loads the corresponding room object for the current roomCounter.
-    /// Logs a Warning if the room is not found.
-    /// Sets room = null if not found.
-    /// Invokes onRoomLoad event
-    /// </summary>
-    /// <returns>
-    /// True if successful, False if not.
-    /// </returns>
-    private bool LoadRoomType()
+    public List<GameObject> RequestEnemySet()
     {
-        return false;
+        return null;
+    }
+
+    public GameObject RequestBossEnemy()
+    {
+        return null;
+    }
+
+    public RoomType[] RequestNextRooms()
+    {
+        return null;
     }
 
     /// <summary>
@@ -367,6 +358,7 @@ public class RoomManager : MonoBehaviour
     /// Increments the room counter and triggers the load of the new room Data.
     /// If the last room was the last room in the path go to a new area.
     /// </summary>
+    /// <param name="typeOfRoom">The type of the next room to load</param>
     public void NextRoom(RoomType typeOfRoom = RoomType.None)
     {
         if (isCompleted)
@@ -374,7 +366,15 @@ public class RoomManager : MonoBehaviour
             UnloadRoom();
             roomCounter++;
             isCompleted = false;
-            LoadNextRoom(typeOfRoom);
+            if (roomCounter <= pathA.Count) 
+            {
+                LoadNextRoom(typeOfRoom);
+            } else
+            {
+                roomCounter = 1;
+                areaCounter++;
+                LoadNextArea();
+            }
         } else
         {
             Debug.LogWarning("Room " + roomCounter + " not completed, cannot move to next room.");
